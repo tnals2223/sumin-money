@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수민이의 용돈 모으기 프로젝트 💖</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; }
+        body { background-color: #FFF9FC; color: #4A4A4A; display: flex; justify-content: center; padding: 20px 10px; }
+        
+        .card { width: 100%; max-width: 380px; background: #FFFFFF; border-radius: 28px; padding: 24px; box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3); border: 3px solid #FFF0F5; text-align: center; }
+        
+        .badge { display: inline-block; background: #FFE4E6; color: #FF6B81; font-weight: bold; font-size: 12px; padding: 6px 14px; border-radius: 20px; margin-bottom: 12px; }
+        h1 { font-size: 22px; color: #2D2D2D; margin-bottom: 6px; font-weight: 800; }
+        .sub-text { font-size: 13px; color: #888; margin-bottom: 20px; word-break: keep-all; }
+        
+        /* 캐릭터 프레임 */
+        .char-box { background: #FFF5F7; border-radius: 20px; padding: 16px; margin-bottom: 20px; border: 2px dashed #FFD1DC; }
+        .char-icon { font-size: 48px; display: inline-block; animation: bounce 1.5s infinite alternate; }
+        .char-msg { font-size: 13px; color: #FF6B81; font-weight: bold; margin-top: 8px; }
+
+        @keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+
+        /* 진행도 */
+        .progress-section { margin-bottom: 20px; }
+        .progress-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; margin-bottom: 8px; color: #555; }
+        .bar-bg { background: #F0F0F0; height: 18px; border-radius: 10px; overflow: hidden; position: relative; }
+        .bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #FFB6C1, #FF6B81); border-radius: 10px; transition: width 0.5s ease-out; }
+
+        /* 계좌 복사 박스 */
+        .account-card { background: #F8F9FA; border: 1.5px solid #EAEAEA; border-radius: 16px; padding: 14px; margin-bottom: 20px; cursor: pointer; transition: 0.2s; }
+        .account-card:hover { background: #F0F0F0; }
+        .account-title { font-size: 11px; color: #999; margin-bottom: 4px; }
+        .account-num { font-size: 15px; font-weight: bold; color: #333; }
+        .copy-hint { font-size: 10px; color: #FF6B81; margin-top: 4px; }
+
+        /* 입력 폼 */
+        .form-box { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; border: 1.5px solid #EAEAEA; border-radius: 12px; font-size: 13px; outline: none; text-align: center; }
+        input:focus { border-color: #FFB6C1; }
+        
+        .btn-submit { background: #FF6B81; color: white; border: none; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 107, 129, 0.3); transition: 0.2s; }
+        .btn-submit:hover { background: #FF526C; }
+
+        /* 후원자 목록 */
+        .history { border-top: 2px dashed #F0F0F0; padding-top: 16px; text-align: left; }
+        .history h3 { font-size: 13px; color: #777; margin-bottom: 10px; }
+        .history-list { list-style: none; max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+        .history-item { display: flex; justify-content: space-between; font-size: 12px; background: #FFF9FC; padding: 8px 12px; border-radius: 10px; border: 1px solid #FFE4E6; }
+        .history-item .name { font-weight: bold; color: #4A4A4A; }
+        .history-item .amount { color: #FF6B81; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <span class="badge">SOS 멸종위기 수민 지원센터</span>
+    <h1>수민이의 용돈 모으기 🥺</h1>
+    <p class="subtitle">지갑이 텅 비었어요... 적은 금액도 큰 힘이 됩니다!</p>
+
+    <div class="char-box">
+        <div class="char-icon">🧸</div>
+        <div class="char-msg">"천 원만 줘도 평생 절함"</div>
+    </div>
+
+    <!-- 계좌 복사 기능 -->
+    <div class="account-card" onclick="copyAccount()">
+        <div class="account-title">터치해서 계좌번호 복사하기</div>
+        <div class="account-num">카카오뱅크 7777-03-4633426 </div>
+        <div class="copy-hint">예금주: 박수민</div>
+    </div>
+
+    <!-- 진행률 -->
+    <div class="progress-section">
+        <div class="progress-info">
+            <span>모인 돈: <span id="current">0</span>원</span>
+            <span>목표: <span id="target"> 10,000</span>원</span>
+        </div>
+        <div class="bar-bg">
+            <div class="bar-fill" id="bar"></div>
+        </div>
+    </div>
+
+    <!-- 제출 폼 -->
+    <div class="form-box">
+        <input type="text" id="donor" placeholder="보낸 사람 닉네임 (예: 천사친구)">
+        <input type="number" id="amount" placeholder="보낸 금액 (원)">
+        <button class="btn-submit" onclick="addDonation()">❤️ 용돈 보내기 / 기록하기 ❤️</button>
+    </div>
+
+    <!-- 명단 -->
+    <div class="history">
+        <h3>✨ 나를 살려준 고마운 은인들</h3>
+        <ul class="history-list" id="historyList"></ul>
+    </div>
+</div>
+
+<script>
+    let currentAmount = 0;
+    const targetAmount = 10000; // 목표 금액 설정
+
+    function copyAccount() {
+        const accountNum = "카카오뱅크 7777-03-4633426"; // 실제 계좌로 수정
+        navigator.clipboard.writeText(accountNum);
+        alert("계좌번호가 복사되었어! 얼른 송금하러 고고 🚀");
+    }
+
+    function addDonation() {
+        const donorInput = document.getElementById('donor');
+        const amountInput = document.getElementById('amount');
+        
+        const donor = donorInput.value.trim();
+        const amount = parseInt(amountInput.value);
+
+        if (!donor || isNaN(amount) || amount <= 0) {
+            alert('이름이랑 금액을 제대로 입력해줘!');
+            return;
+        }
+
+        currentAmount += amount;
+        document.getElementById('current').innerText = currentAmount.toLocaleString();
+
+        const percent = Math.min((currentAmount / targetAmount) * 100, 100);
+        document.getElementById('bar').style.width = percent + '%';
+
+        const historyList = document.getElementById('historyList');
+        const li = document.createElement('li');
+        li.className = 'history-item';
+        li.innerHTML = `<span class="name">🎁 ${donor}</span> <span class="amount">+${amount.toLocaleString()}원</span>`;
+        historyList.prepend(li);
+
+        donorInput.value = '';
+        amountInput.value = '';
+    }
+</script>
+
+</body>
+</html>
